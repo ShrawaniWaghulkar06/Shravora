@@ -138,3 +138,5 @@ Image generation returned a quota/capacity error (`HTTP 429 RESOURCE_EXHAUSTED`)
 
 ## Security Note on SHA-1
 `utils/hash.js` uses **SHA-1** (`crypto.createHash('sha1')`) with timing-safe comparison strictly to satisfy the explicit project requirement (*"SHA1 (project requirement only)"*). **Do not use SHA-1 for password hashing in real-world production apps** — switch to Argon2id, bcrypt, or scrypt before serving real customer accounts.
+#   S h r a v o r a  
+ 
