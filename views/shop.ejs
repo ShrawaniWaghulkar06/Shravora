@@ -1,0 +1,166 @@
+<%- include('partials/header') %>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+  <!-- Header Banner -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-coral mb-1">Shravora Demo Store · Representative Images</p>
+      <h1 class="font-heading text-4xl sm:text-5xl font-bold text-plum">
+        <% if (selectedModel) { %>
+          Cases for <%= selectedModel.name %>
+        <% } else if (selectedBrand) { %>
+          <%= selectedBrand.name %> Phone Cases
+        <% } else if (filters.mood) { %>
+          <%= filters.mood.charAt(0).toUpperCase() + filters.mood.slice(1) %> Mood Collection
+        <% } else if (filters.type) { %>
+          <%= filters.type.replace('-', ' ').replace(/\b\w/g, c => c.toUpperCase()) %> Cases
+        <% } else if (filters.q) { %>
+          Search: “<%= filters.q %>”
+        <% } else { %>
+          Shop All Phone Cases
+        <% } %>
+      </h1>
+      <p class="text-sm text-plum/75 mt-1">
+        Showing <strong><%= products.length %></strong> demo case<%= products.length === 1 ? '' : 's' %>
+        <% if (selectedModel) { %> · Cutouts manufactured accurately for <strong><%= selectedModel.brand_name %> <%= selectedModel.name %></strong><% } %>
+      </p>
+    </div>
+
+    <!-- Quick Sort -->
+    <form method="GET" action="/shop" class="flex items-center gap-2 shrink-0">
+      <% if (filters.q) { %><input type="hidden" name="q" value="<%= filters.q %>" /><% } %>
+      <% if (filters.brand) { %><input type="hidden" name="brand" value="<%= filters.brand %>" /><% } %>
+      <% if (filters.model) { %><input type="hidden" name="model" value="<%= filters.model %>" /><% } %>
+      <% if (filters.type) { %><input type="hidden" name="type" value="<%= filters.type %>" /><% } %>
+      <% if (filters.mood) { %><input type="hidden" name="mood" value="<%= filters.mood %>" /><% } %>
+      <% if (filters.minPrice !== '') { %><input type="hidden" name="minPrice" value="<%= filters.minPrice %>" /><% } %>
+      <% if (filters.maxPrice !== '') { %><input type="hidden" name="maxPrice" value="<%= filters.maxPrice %>" /><% } %>
+      <label for="sort-select" class="text-xs font-bold uppercase text-plum/70">Sort</label>
+      <select id="sort-select" name="sort" onchange="this.form.submit()" class="input-field py-2 rounded-full w-auto pr-8 font-semibold">
+        <option value="featured" <%= filters.sort === 'featured' ? 'selected' : '' %>>Featured</option>
+        <option value="bestsellers" <%= filters.sort === 'bestsellers' ? 'selected' : '' %>>Best Sellers</option>
+        <option value="price_asc" <%= filters.sort === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+        <option value="price_desc" <%= filters.sort === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+        <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>Newest</option>
+      </select>
+    </form>
+  </div>
+
+  <!-- Mood Quick Chips -->
+  <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6">
+    <a href="/shop" class="chip border-2 <%= !filters.mood ? 'bg-plum text-cream border-plum' : 'bg-white text-plum border-plum/15 hover:border-plum' %> shrink-0 py-1.5 px-4">All Moods</a>
+    <% moods.forEach((m) => {
+      const qs = new URLSearchParams({ ...filters, mood: m.slug });
+      const active = filters.mood === m.slug;
+    %>
+      <a href="/shop?mood=<%= m.slug %><%= filters.type ? '&type=' + filters.type : '' %><%= filters.brand ? '&brand=' + filters.brand : '' %><%= filters.model ? '&model=' + filters.model : '' %>"
+         class="chip border-2 shrink-0 py-1.5 px-4 transition <%= active ? 'border-plum shadow-sm' : 'border-plum/15 hover:border-plum' %>"
+         style="background:<%= active ? m.bg_color : '#FFFFFF' %>; color:<%= active ? m.text_color : '#3B1C5A' %>;">
+        <%= m.name %>
+      </a>
+    <% }) %>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+    <!-- Sidebar Filters -->
+    <aside class="lg:col-span-3">
+      <form action="/shop" method="GET" class="card-surface p-5 space-y-5 lg:sticky lg:top-24">
+        <div class="flex items-center justify-between border-b border-plum/10 pb-3">
+          <h2 class="font-heading text-xl font-bold text-plum">Filters</h2>
+          <a href="/shop" class="text-xs font-bold text-coral hover:underline">Reset All</a>
+        </div>
+
+        <!-- Search -->
+        <div>
+          <label for="f-q" class="label-text">Search</label>
+          <input id="f-q" type="search" name="q" value="<%= filters.q %>" placeholder="Keyword, colour, print…" class="input-field" />
+        </div>
+
+        <!-- Brand -->
+        <div>
+          <label for="f-brand" class="label-text">Phone Brand</label>
+          <select id="f-brand" name="brand" data-brand-select="f-model" data-model-placeholder="All models" class="input-field">
+            <option value="">All 10 Brands</option>
+            <% brands.forEach((b) => { %>
+              <option value="<%= b.slug %>" <%= filters.brand === b.slug ? 'selected' : '' %>><%= b.name %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <!-- Model -->
+        <div>
+          <label for="f-model" class="label-text">Phone Model</label>
+          <select id="f-model" name="model" class="input-field">
+            <option value="">All Models</option>
+            <% models.forEach((m) => { %>
+              <option value="<%= m.slug %>" <%= filters.model === m.slug ? 'selected' : '' %>><%= m.name %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <!-- Case Type -->
+        <div>
+          <label for="f-type" class="label-text">Case Type</label>
+          <select id="f-type" name="type" class="input-field">
+            <option value="">All Types</option>
+            <% caseTypes.forEach((t) => { %>
+              <option value="<%= t.slug %>" <%= filters.type === t.slug ? 'selected' : '' %>><%= t.name %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <!-- Mood -->
+        <div>
+          <label for="f-mood" class="label-text">Mood</label>
+          <select id="f-mood" name="mood" class="input-field">
+            <option value="">All Moods</option>
+            <% moods.forEach((m) => { %>
+              <option value="<%= m.slug %>" <%= filters.mood === m.slug ? 'selected' : '' %>><%= m.name %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <!-- Price Range -->
+        <div>
+          <span class="label-text">Price Range (₹)</span>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="number" name="minPrice" min="0" max="10000" value="<%= filters.minPrice %>" placeholder="Min ₹" class="input-field" aria-label="Minimum price" />
+            <input type="number" name="maxPrice" min="0" max="10000" value="<%= filters.maxPrice %>" placeholder="Max ₹" class="input-field" aria-label="Maximum price" />
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            <a href="/shop?maxPrice=499" class="text-[11px] font-bold bg-plum-mist hover:bg-lime px-2.5 py-1 rounded-full text-plum">Under ₹499</a>
+            <a href="/shop?minPrice=500&maxPrice=799" class="text-[11px] font-bold bg-plum-mist hover:bg-lime px-2.5 py-1 rounded-full text-plum">₹500–₹799</a>
+            <a href="/shop?minPrice=800" class="text-[11px] font-bold bg-plum-mist hover:bg-lime px-2.5 py-1 rounded-full text-plum">₹800+</a>
+          </div>
+        </div>
+
+        <input type="hidden" name="sort" value="<%= filters.sort %>" />
+        <button type="submit" class="btn-primary w-full">Apply Filters</button>
+
+        <div class="rounded-2xl bg-lime-soft border border-plum/15 p-3 text-xs text-plum font-semibold leading-relaxed">
+          Honest cutout note: Preview photos show design finish and texture. Selecting your model guarantees the right precision camera cutout.
+        </div>
+      </form>
+    </aside>
+
+    <!-- Product Grid -->
+    <div class="lg:col-span-9">
+      <% if (products.length === 0) { %>
+        <div class="card-surface p-12 text-center space-y-4">
+          <h3 class="font-heading text-2xl font-bold text-plum">No matching cases found</h3>
+          <p class="text-sm text-plum/70 max-w-md mx-auto">Try clearing one of your filters or broadening your price range.</p>
+          <a href="/shop" class="btn-lime">Reset Filters</a>
+        </div>
+      <% } else { %>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <% const extraQuery = filters.model ? `?model=${encodeURIComponent(filters.model)}` : ''; %>
+          <% products.forEach((product) => { %>
+            <%- include('partials/product-card', { product, wishlistIds, extraQuery }) %>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

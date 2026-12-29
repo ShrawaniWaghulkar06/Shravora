@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF8F0;
+    color: #27113E;
+  }
+
+  body {
+    @apply font-body bg-cream text-plum-dark antialiased overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-plum text-cream font-heading font-semibold px-6 py-3 text-base shadow-pop-lime border-2 border-plum transition-all duration-200 hover:-translate-y-0.5 hover:bg-plum-light active:translate-y-0;
+  }
+
+  .btn-lime {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-lime text-plum font-heading font-semibold px-6 py-3 text-base border-2 border-plum shadow-pop transition-all duration-200 hover:-translate-y-0.5 hover:bg-lime-dark active:translate-y-0;
+  }
+
+  .btn-coral {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-coral text-white font-heading font-semibold px-6 py-3 text-base border-2 border-plum shadow-pop transition-all duration-200 hover:-translate-y-0.5 hover:bg-coral-dark active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-transparent text-plum font-heading font-semibold px-5 py-2.5 text-sm border-2 border-plum transition-all duration-200 hover:bg-plum hover:text-cream;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border-2 border-plum/20 bg-white px-4 py-2.5 text-sm text-plum-dark placeholder:text-plum/40 focus:border-plum focus:outline-none focus:ring-2 focus:ring-lime/70 transition;
+  }
+
+  .label-text {
+    @apply block text-xs font-bold uppercase tracking-wider text-plum/80 mb-1.5;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold tracking-wide;
+  }
+
+  .card-surface {
+    @apply rounded-3xl bg-white border-2 border-plum/10 shadow-card transition-all duration-200;
+  }
+
+  /* Studio product photo container with hover swap */
+  .product-stage {
+    @apply relative overflow-hidden rounded-2xl bg-cream-dark aspect-square;
+  }
+
+  .product-stage img.primary-img {
+    @apply w-full h-full object-cover transition-all duration-500 ease-out;
+  }
+
+  .product-stage img.secondary-img {
+    @apply absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500 ease-out;
+  }
+
+  .product-card:hover .product-stage img.secondary-img {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .product-card:hover .product-stage img.primary-img.has-secondary {
+    opacity: 0;
+  }
+}
+
+.studio-placeholder {
+  background: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.72), transparent 55%),
+              linear-gradient(145deg, var(--swatch-a, #EFE8F6), var(--swatch-b, #FFF8F0));
+}
+
+.hero-grid-pattern {
+  background-image: radial-gradient(rgba(59, 28, 90, 0.08) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+.grain-card {
+  position: relative;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-alt,
+  .animate-float-mid,
+  .animate-marquee {
+    animation: none !important;
+  }
+}

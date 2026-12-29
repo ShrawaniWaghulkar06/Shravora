@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+  <div>
+    <span class="chip bg-plum-soft text-plum uppercase text-[11px] mb-2">Legal</span>
+    <h1 class="font-heading text-4xl font-bold text-plum">Cookie Policy</h1>
+    <p class="text-xs text-plum/60 mt-1">Current consent choice: <strong class="uppercase text-coral"><%= cookieConsent || 'Not chosen yet' %></strong></p>
+  </div>
+  <div class="card-surface p-6 sm:p-10 space-y-5 text-sm leading-relaxed text-plum-dark">
+    <h2 class="font-heading text-xl font-bold text-plum">1. Essential Cookies (Always On)</h2>
+    <p><code>shravora.sid</code> keeps you signed in, stores your active cart session, and holds your CSRF anti-forgery token so form submissions stay protected. These are strictly necessary for the site to work.</p>
+    <h2 class="font-heading text-xl font-bold text-plum">2. Preference / Consent Cookie</h2>
+    <p><code>shravora_cookie_consent</code> remembers whether you clicked <strong>Accept</strong> or <strong>Reject</strong> on our cookie banner for up to 180 days so we don't keep prompting you on every page load.</p>
+    <h2 class="font-heading text-xl font-bold text-plum">3. Change Your Choice Anytime</h2>
+    <div class="flex flex-wrap gap-3 pt-2">
+      <form action="/consent" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <input type="hidden" name="choice" value="accepted" />
+        <button type="submit" class="btn-lime text-sm py-2.5">Accept Optional Cookies</button>
+      </form>
+      <form action="/consent" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <input type="hidden" name="choice" value="rejected" />
+        <button type="submit" class="btn-outline text-sm py-2.5">Reject Optional Cookies</button>
+      </form>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

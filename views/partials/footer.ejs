@@ -1,0 +1,90 @@
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-20 bg-plum text-cream border-t-4 border-lime">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Brand -->
+        <div class="space-y-4">
+          <a href="/" class="inline-flex items-center gap-2 bg-cream rounded-2xl px-3.5 py-2">
+            <img src="/images/shravora-logo.svg" alt="Shravora" class="h-8 w-auto" />
+          </a>
+          <p class="text-cream/80 text-sm leading-relaxed">
+            Mood-first phone cases crafted for India's favourite smartphones. Original patterns, honest representative photos, and precision cutouts for every model.
+          </p>
+          <p class="inline-flex items-center gap-1.5 rounded-full bg-plum-light/70 border border-lime/40 px-3 py-1 text-xs font-semibold text-lime">
+            Demo E-Commerce Store · INR / COD
+          </p>
+        </div>
+
+        <!-- Shop -->
+        <div>
+          <h3 class="font-heading text-lg font-bold text-lime mb-4">Shop Cases</h3>
+          <ul class="space-y-2.5 text-sm text-cream/80">
+            <% globalCaseTypes.forEach((t) => { %>
+              <li><a href="/shop?type=<%= t.slug %>" class="hover:text-lime transition"><%= t.name %> Cases</a></li>
+            <% }) %>
+          </ul>
+        </div>
+
+        <!-- Moods & Explore -->
+        <div>
+          <h3 class="font-heading text-lg font-bold text-lime mb-4">Shop by Mood</h3>
+          <ul class="space-y-2.5 text-sm text-cream/80">
+            <% navMoods.forEach((m) => { %>
+              <li><a href="/shop?mood=<%= m.slug %>" class="hover:text-lime transition"><%= m.name %> Mood</a></li>
+            <% }) %>
+            <li><a href="/blogs" class="hover:text-coral transition font-semibold text-cream">Journal &amp; Blogs</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Account -->
+        <div>
+          <h3 class="font-heading text-lg font-bold text-lime mb-4">Help &amp; Legal</h3>
+          <ul class="space-y-2.5 text-sm text-cream/80">
+            <li><a href="/account" class="hover:text-lime transition">Order History &amp; Cancel</a></li>
+            <li><a href="/terms" class="hover:text-lime transition">Terms &amp; Conditions</a></li>
+            <li><a href="/privacy" class="hover:text-lime transition">Privacy Policy</a></li>
+            <li><a href="/cookies" class="hover:text-lime transition">Cookie Policy</a></li>
+            <li><a href="/gdpr" class="hover:text-lime transition">GDPR &amp; Data Rights</a></li>
+            <li><button type="button" data-open-cookies class="hover:text-lime transition text-left underline decoration-lime/60">Cookie Preferences</button></li>
+            <li><a href="/sitemap.xml" class="hover:text-lime transition">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-cream/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/70">
+        <p>© <%= new Date().getFullYear() %> Shravora India. All demo designs &amp; branding are original.</p>
+        <p>Representative images shown · Free shipping above ₹<%= freeShippingThreshold %> · Cash on Delivery</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Consent Banner (Accept / Reject) -->
+  <div id="cookie-banner" class="<%= cookieConsent ? 'hidden' : '' %> fixed bottom-4 left-4 right-4 z-50 max-w-2xl mx-auto">
+    <div class="rounded-3xl bg-plum text-cream border-2 border-lime shadow-2xl p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+      <div class="flex-1 text-sm">
+        <p class="font-heading font-bold text-lime text-base mb-1">Cookies &amp; Privacy</p>
+        <p class="text-cream/85 text-xs leading-relaxed">
+          We use essential session and CSRF security cookies to keep your cart and account safe. Accept optional preference cookies or reject them anytime.
+          <a href="/cookies" class="underline text-lime hover:text-white">Cookie Policy</a> · <a href="/gdpr" class="underline text-lime hover:text-white">GDPR</a>
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <form action="/consent" method="POST" data-cookie-form>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <input type="hidden" name="choice" value="rejected" />
+          <button type="submit" class="rounded-full border-2 border-cream/50 px-4 py-2 text-xs font-bold text-cream hover:bg-cream/10 transition">Reject</button>
+        </form>
+        <form action="/consent" method="POST" data-cookie-form>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <input type="hidden" name="choice" value="accepted" />
+          <button type="submit" class="rounded-full bg-lime border-2 border-lime px-5 py-2 text-xs font-bold text-plum hover:bg-lime-dark transition">Accept</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+  <div>
+    <span class="chip bg-plum-soft text-plum uppercase text-[11px] mb-2">Legal</span>
+    <h1 class="font-heading text-4xl font-bold text-plum">Privacy Policy</h1>
+    <p class="text-xs text-plum/60 mt-1">Last updated: December 2026 · Shravora India</p>
+  </div>
+  <div class="card-surface p-6 sm:p-10 space-y-5 text-sm leading-relaxed text-plum-dark">
+    <p>Your privacy matters at Shravora. This policy explains what information we collect, why we need it, and how we keep it protected.</p>
+    <h2 class="font-heading text-xl font-bold text-plum">1. Data We Collect</h2>
+    <ul class="list-disc pl-6 space-y-1.5">
+      <li>Account registration details: name, email address, Indian mobile number, delivery address, and hashed password.</li>
+      <li>Shopping activity: wishlist items, cart contents, selected phone model, and Cash on Delivery order history.</li>
+      <li>Cookie preference flag: whether you clicked Accept or Reject on the cookie banner.</li>
+    </ul>
+    <h2 class="font-heading text-xl font-bold text-plum">2. How We Use Your Data</h2>
+    <p>We use your information strictly to authenticate your account, calculate shipping offers, process COD orders, display your order history, and enable cancellations before shipping. We do not sell customer data to third parties.</p>
+    <h2 class="font-heading text-xl font-bold text-plum">3. Security Measures</h2>
+    <p>All database access uses <strong>parameterised SQL queries</strong> to prevent SQL injection, every state-changing form is protected with <strong>CSRF tokens</strong>, and inputs are validated server-side. Security headers are applied via Helmet. Note: password hashing uses SHA-1 strictly as requested by this project's specification; production deployments should migrate to Argon2id or bcrypt.</p>
+    <h2 class="font-heading text-xl font-bold text-plum">4. Retention &amp; Contact</h2>
+    <p>You may update your profile details anytime in <a href="/account" class="text-coral font-bold underline">My Account</a> or exercise access/deletion rights described on our <a href="/gdpr" class="text-coral font-bold underline">GDPR page</a>.</p>
+  </div>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,206 @@
+<%- include('../partials/header') %>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+  <%- include('_nav', { activeTab }) %>
+
+  <!-- Add / Edit Form -->
+  <div class="card-surface p-6 border-2 border-plum/20">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-heading text-2xl font-bold text-plum"><%= editing ? `Edit: ${editing.title}` : 'Add New Product' %></h2>
+      <% if (editing) { %>
+        <a href="/admin/products" class="text-xs font-bold text-coral hover:underline">Cancel Edit</a>
+      <% } %>
+    </div>
+
+    <form action="/admin/products/save" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <% if (editing) { %><input type="hidden" name="id" value="<%= editing.id %>" /><% } %>
+
+      <div>
+        <label class="label-text">SKU *</label>
+        <input type="text" name="sku" required value="<%= editing ? editing.sku : '' %>" placeholder="SHV-NEW-01" class="input-field" />
+      </div>
+      <div class="md:col-span-2">
+        <label class="label-text">Title *</label>
+        <input type="text" name="title" required value="<%= editing ? editing.title : '' %>" placeholder="Coral Swirl Matte Case" class="input-field" />
+      </div>
+
+      <div>
+        <label class="label-text">Case Type</label>
+        <select name="case_type" class="input-field">
+          <% caseTypes.forEach((t) => { %>
+            <option value="<%= t.slug %>" <%= editing && editing.case_type === t.slug ? 'selected' : '' %>><%= t.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div>
+        <label class="label-text">Mood</label>
+        <select name="mood_id" class="input-field">
+          <% moods.forEach((m) => { %>
+            <option value="<%= m.id %>" <%= editing && Number(editing.mood_id) === Number(m.id) ? 'selected' : '' %>><%= m.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div>
+        <label class="label-text">Cutout Group</label>
+        <select name="camera_cutout_group" class="input-field">
+          <% cutoutGroups.forEach((c) => { %>
+            <option value="<%= c.code %>" <%= editing && editing.camera_cutout_group === c.code ? 'selected' : '' %>><%= c.label %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div>
+        <label class="label-text">Primary Brand</label>
+        <select name="brand_id" class="input-field">
+          <option value="">All / Universal</option>
+          <% brands.forEach((b) => { %>
+            <option value="<%= b.id %>" <%= editing && Number(editing.brand_id) === Number(b.id) ? 'selected' : '' %>><%= b.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div>
+        <label class="label-text">Previewed Model</label>
+        <select name="model_id" class="input-field">
+          <option value="">Any model</option>
+          <% models.forEach((m) => { %>
+            <option value="<%= m.id %>" <%= editing && Number(editing.model_id) === Number(m.id) ? 'selected' : '' %>><%= m.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <label class="label-text">Price ₹</label>
+          <input type="number" name="price" min="99" required value="<%= editing ? editing.price : 549 %>" class="input-field" />
+        </div>
+        <div>
+          <label class="label-text">MRP ₹</label>
+          <input type="number" name="compare_at_price" min="0" value="<%= editing && editing.compare_at_price ? editing.compare_at_price : 799 %>" class="input-field" />
+        </div>
+        <div>
+          <label class="label-text">Stock</label>
+          <input type="number" name="stock" min="0" required value="<%= editing ? editing.stock : 25 %>" class="input-field" />
+        </div>
+      </div>
+
+      <div>
+        <label class="label-text">Color Name</label>
+        <input type="text" name="color_name" value="<%= editing ? editing.color_name : 'Deep Plum' %>" class="input-field" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="label-text">Swatch A</label>
+          <input type="color" name="swatch_a" value="<%= editing ? editing.swatch_a : '#3B1C5A' %>" class="w-full h-10 rounded-xl border border-plum/20 bg-white p-1" />
+        </div>
+        <div>
+          <label class="label-text">Swatch B</label>
+          <input type="color" name="swatch_b" value="<%= editing ? editing.swatch_b : '#C8F560' %>" class="w-full h-10 rounded-xl border border-plum/20 bg-white p-1" />
+        </div>
+      </div>
+      <div>
+        <label class="label-text">Finish</label>
+        <input type="text" name="finish" value="<%= editing ? editing.finish : 'Silky Matte' %>" class="input-field" />
+      </div>
+
+      <div>
+        <label class="label-text">Material</label>
+        <input type="text" name="material" value="<%= editing ? editing.material : 'Polycarbonate + TPU' %>" class="input-field" />
+      </div>
+      <div>
+        <label class="label-text">Protection Level</label>
+        <input type="text" name="protection_level" value="<%= editing ? editing.protection_level : 'Raised Edge Protection' %>" class="input-field" />
+      </div>
+      <div>
+        <label class="label-text">Image URL (or upload below)</label>
+        <input type="text" name="image_url" value="<%= editing ? editing.image_url : '/images/products/case-matte-minimal.png' %>" class="input-field" />
+      </div>
+
+      <div>
+        <label class="label-text">Hover Image URL</label>
+        <input type="text" name="hover_image_url" value="<%= editing ? editing.hover_image_url : '/images/products/alt-camera-edge.png' %>" class="input-field" />
+      </div>
+      <div>
+        <label class="label-text">Upload Primary Photo (PNG/JPG/WebP)</label>
+        <input type="file" name="primary_photo" accept="image/png,image/jpeg,image/webp" class="input-field py-2 text-xs" />
+      </div>
+      <div>
+        <label class="label-text">Upload Hover Photo</label>
+        <input type="file" name="hover_photo" accept="image/png,image/jpeg,image/webp" class="input-field py-2 text-xs" />
+      </div>
+
+      <div class="md:col-span-3">
+        <label class="label-text">Short Description</label>
+        <input type="text" name="short_description" value="<%= editing ? editing.short_description : '' %>" class="input-field" />
+      </div>
+      <div class="md:col-span-3">
+        <label class="label-text">Full Description</label>
+        <textarea name="description" rows="2" class="input-field"><%= editing ? editing.description : '' %></textarea>
+      </div>
+
+      <div class="md:col-span-3 flex flex-wrap items-center justify-between gap-4 pt-2">
+        <div class="flex items-center gap-6 text-sm font-bold text-plum">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" name="is_bestseller" value="1" class="accent-plum w-4 h-4" <%= editing && editing.is_bestseller ? 'checked' : '' %> />
+            Best Seller
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" name="is_active" value="1" class="accent-plum w-4 h-4" <%= !editing || editing.is_active ? 'checked' : '' %> />
+            Active in Store
+          </label>
+        </div>
+        <button type="submit" class="btn-primary px-8"><%= editing ? 'Save Changes' : 'Create Product' %></button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Catalog Table -->
+  <div class="card-surface p-6 overflow-x-auto">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <h2 class="font-heading text-xl font-bold text-plum">All Products (<%= products.length %>)</h2>
+      <form method="GET" action="/admin/products" class="flex gap-2">
+        <input type="search" name="q" value="<%= q %>" placeholder="Filter SKU or title…" class="input-field py-1.5 text-xs w-48" />
+        <button type="submit" class="btn-outline py-1.5 px-4 text-xs">Find</button>
+      </form>
+    </div>
+
+    <table class="w-full text-left text-sm min-w-[780px]">
+      <thead>
+        <tr class="border-b-2 border-plum/15 text-xs uppercase text-plum/60">
+          <th class="py-2.5 pr-3">SKU</th>
+          <th class="py-2.5 pr-3">Product</th>
+          <th class="py-2.5 pr-3">Type</th>
+          <th class="py-2.5 pr-3">Mood</th>
+          <th class="py-2.5 pr-3">Price</th>
+          <th class="py-2.5 pr-3">Stock</th>
+          <th class="py-2.5 pr-3">Status</th>
+          <th class="py-2.5 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-plum/10">
+        <% products.forEach((p) => { %>
+          <tr class="hover:bg-plum-mist/60">
+            <td class="py-3 pr-3 font-mono text-xs text-plum/70"><%= p.sku %></td>
+            <td class="py-3 pr-3">
+              <a href="/product/<%= p.slug %>" class="font-bold text-plum hover:text-coral"><%= p.title %></a>
+              <% if (p.is_bestseller) { %><span class="ml-1 chip bg-lime text-plum text-[9px] py-0 px-1.5">Best</span><% } %>
+            </td>
+            <td class="py-3 pr-3 capitalize text-xs"><%= p.case_type %></td>
+            <td class="py-3 pr-3 text-xs font-semibold"><%= p.mood_name %></td>
+            <td class="py-3 pr-3 font-bold text-plum"><%= formatINR(p.price) %></td>
+            <td class="py-3 pr-3 font-bold <%= p.stock <= 10 ? 'text-coral' : 'text-plum' %>"><%= p.stock %></td>
+            <td class="py-3 pr-3"><span class="chip text-[10px] py-0.5 <%= p.is_active ? 'bg-lime-soft text-plum' : 'bg-cream-dark text-plum/60' %>"><%= p.is_active ? 'Active' : 'Hidden' %></span></td>
+            <td class="py-3 text-right whitespace-nowrap">
+              <a href="/admin/products/<%= p.id %>/edit" class="text-xs font-bold text-plum hover:text-coral mr-3">Edit</a>
+              <form action="/admin/products/<%= p.id %>/delete" method="POST" data-confirm="Delete <%= p.title %>?" class="inline">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                <button type="submit" class="text-xs font-bold text-coral hover:underline">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

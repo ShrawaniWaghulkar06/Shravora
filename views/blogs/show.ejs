@@ -1,0 +1,72 @@
+<%- include('../partials/header') %>
+
+<article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+  <nav class="flex items-center gap-2 text-xs font-bold text-plum/60">
+    <a href="/" class="hover:text-plum">Home</a><span>/</span>
+    <a href="/blogs" class="hover:text-plum">Blogs</a><span>/</span>
+    <span class="text-plum truncate"><%= blog.category %></span>
+  </nav>
+
+  <header class="space-y-4">
+    <span class="chip bg-coral-soft text-coral uppercase text-[11px]"><%= blog.category %> · <%= blog.read_time_minutes %> min read</span>
+    <h1 class="font-heading text-3xl sm:text-5xl font-bold text-plum leading-tight"><%= blog.title %></h1>
+    <p class="text-base sm:text-lg text-plum/80 leading-relaxed"><%= blog.excerpt %></p>
+    <p class="text-xs font-bold text-plum/55">By <%= blog.author %> · Published <%= blog.published_at.slice(0, 10) %></p>
+  </header>
+
+  <div class="rounded-[2rem] overflow-hidden border-2 border-plum shadow-card aspect-[16/9]">
+    <% if (imageExists(blog.cover_image)) { %>
+      <img src="<%= blog.cover_image %>" alt="<%= blog.title %>" class="w-full h-full object-cover" />
+    <% } else { %>
+      <div class="w-full h-full flex flex-col justify-between p-8" style="background:linear-gradient(135deg, <%= blog.swatch_a %>, <%= blog.swatch_b %>);">
+        <span class="chip bg-cream/90 text-plum self-start"><%= blog.category %></span>
+        <div class="space-y-1">
+          <p class="font-heading text-3xl text-cream font-bold drop-shadow-sm">Shravora Journal</p>
+          <p class="text-xs text-cream/85"><%= blog.category %> · <%= blog.read_time_minutes %> min read</p>
+        </div>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Rich Editorial Body (trusted static DB seed content) -->
+  <div class="card-surface p-6 sm:p-10 space-y-4 text-[15px] leading-relaxed text-plum-dark
+    [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-plum [&_h2]:pt-4
+    [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2
+    [&_a]:text-coral [&_a]:font-bold [&_a]:underline">
+    <%- blog.content %>
+  </div>
+
+  <% if (blog.tags) { %>
+    <div class="flex flex-wrap gap-2">
+      <% blog.tags.split(',').forEach((t) => { %>
+        <span class="chip bg-plum-mist text-plum text-xs">#<%= t.trim() %></span>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <!-- CTA -->
+  <div class="rounded-3xl bg-lime border-2 border-plum p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div>
+      <h2 class="font-heading text-2xl font-bold text-plum">Found your mood?</h2>
+      <p class="text-sm text-plum/80">Free shipping above ₹<%= freeShippingThreshold %> applies automatically at checkout.</p>
+    </div>
+    <a href="/shop" class="btn-primary shrink-0">Shop Shravora →</a>
+  </div>
+</article>
+
+<% if (otherBlogs && otherBlogs.length) { %>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t-2 border-plum/10">
+    <h2 class="font-heading text-2xl font-bold text-plum mb-5">More from the Journal</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <% otherBlogs.forEach((b) => { %>
+        <a href="/blogs/<%= b.slug %>" class="card-surface p-5 hover:-translate-y-0.5 hover:border-plum/30 transition block">
+          <span class="text-xs font-bold text-coral"><%= b.category %></span>
+          <h3 class="font-heading text-lg font-bold text-plum mt-1 leading-snug"><%= b.title %></h3>
+          <p class="text-xs text-plum/70 mt-2 line-clamp-2"><%= b.excerpt %></p>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+<% } %>
+
+<%- include('../partials/footer') %>

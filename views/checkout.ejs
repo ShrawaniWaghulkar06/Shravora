@@ -1,0 +1,107 @@
+<%- include('partials/header') %>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+  <div class="mb-8">
+    <span class="chip bg-lime text-plum border border-plum/20 uppercase text-[11px] mb-2">Cash on Delivery · Demo Checkout</span>
+    <h1 class="font-heading text-4xl font-bold text-plum">Checkout</h1>
+  </div>
+
+  <% if (errors && errors.length) { %>
+    <div class="rounded-2xl bg-coral-soft border-2 border-coral px-5 py-4 text-sm font-semibold text-plum-dark mb-6 space-y-1" role="alert">
+      <% errors.forEach((e) => { %><p>• <%= e %></p><% }) %>
+    </div>
+  <% } %>
+
+  <form action="/checkout" method="POST" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+    <!-- Delivery Details -->
+    <div class="lg:col-span-7 space-y-6">
+      <div class="card-surface p-6 sm:p-8 space-y-4">
+        <h2 class="font-heading text-2xl font-bold text-plum">1. Delivery Details</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="sh-name" class="label-text">Full Name</label>
+            <input id="sh-name" type="text" name="shipping_name" value="<%= form.shipping_name %>" required class="input-field" />
+          </div>
+          <div>
+            <label for="sh-contact" class="label-text">Mobile Number</label>
+            <input id="sh-contact" type="tel" name="shipping_contact" value="<%= form.shipping_contact %>" required placeholder="10-digit Indian mobile" class="input-field" />
+          </div>
+        </div>
+        <div>
+          <label for="sh-email" class="label-text">Email for Order Updates</label>
+          <input id="sh-email" type="email" name="shipping_email" value="<%= form.shipping_email %>" required class="input-field" />
+        </div>
+        <div>
+          <label for="sh-address" class="label-text">Full Address (with Pincode)</label>
+          <textarea id="sh-address" name="shipping_address" rows="3" required class="input-field"><%= form.shipping_address %></textarea>
+        </div>
+        <div>
+          <label for="sh-notes" class="label-text">Delivery Notes (Optional)</label>
+          <input id="sh-notes" type="text" name="notes" value="<%= form.notes %>" maxlength="250" placeholder="Landmark, leave with security, etc." class="input-field" />
+        </div>
+      </div>
+
+      <div class="card-surface p-6 sm:p-8 space-y-4">
+        <h2 class="font-heading text-2xl font-bold text-plum">2. Payment Method</h2>
+        <label class="flex items-start gap-3 rounded-2xl border-2 border-plum bg-lime-soft p-4 cursor-pointer">
+          <input type="radio" name="payment_method" value="COD" checked class="mt-1 accent-plum" />
+          <div>
+            <p class="font-heading font-bold text-plum text-base">Cash on Delivery (COD)</p>
+            <p class="text-xs text-plum/80 mt-0.5">Pay in cash or UPI directly to the courier when your Shravora case arrives. Demo store — no real charge is made.</p>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <aside class="lg:col-span-5">
+      <div class="card-surface p-6 border-2 border-plum shadow-pop space-y-5 lg:sticky lg:top-24">
+        <h2 class="font-heading text-2xl font-bold text-plum">Order Review (<%= items.length %>)</h2>
+
+        <div class="space-y-3 max-h-72 overflow-y-auto pr-1">
+          <% items.forEach((item) => { %>
+            <div class="flex items-start justify-between gap-3 text-sm border-b border-plum/10 pb-2.5">
+              <div>
+                <p class="font-bold text-plum leading-snug"><%= item.title %></p>
+                <p class="text-xs text-plum/65"><%= item.selected_brand %> <%= item.selected_model %> · Qty <%= item.quantity %></p>
+              </div>
+              <span class="font-bold text-plum shrink-0"><%= formatINR(item.price * item.quantity) %></span>
+            </div>
+          <% }) %>
+        </div>
+
+        <dl class="space-y-2 text-sm">
+          <div class="flex justify-between"><dt class="text-plum/75">Subtotal</dt><dd class="font-bold text-plum"><%= formatINR(summary.subtotal) %></dd></div>
+          <div class="flex justify-between">
+            <dt class="text-plum/75">Shipping</dt>
+            <dd class="font-bold <%= summary.qualifies ? 'text-emerald-700' : 'text-plum' %>">
+              <%= summary.qualifies ? 'FREE (Offer applied!)' : formatINR(summary.shipping) %>
+            </dd>
+          </div>
+        </dl>
+
+        <% if (summary.qualifies) { %>
+          <div class="rounded-xl bg-lime-soft border border-plum/20 px-3 py-2 text-xs font-bold text-plum">
+            Offer applied: Free shipping above ₹<%= summary.threshold %> (Saved <%= formatINR(summary.fee) %>)
+          </div>
+        <% } else { %>
+          <div class="rounded-xl bg-plum-mist px-3 py-2 text-xs text-plum">
+            Add <strong><%= formatINR(summary.remaining) %></strong> more in <a href="/cart" class="underline font-bold">your cart</a> to unlock free shipping above ₹<%= summary.threshold %>.
+          </div>
+        <% } %>
+
+        <div class="flex justify-between items-baseline border-t-2 border-plum/10 pt-4">
+          <span class="font-heading text-xl font-bold text-plum">Payable on Delivery</span>
+          <span class="font-heading text-3xl font-bold text-plum"><%= formatINR(summary.total) %></span>
+        </div>
+
+        <button type="submit" class="btn-primary w-full py-4 text-base">Place Demo COD Order</button>
+        <p class="text-[11px] text-center text-plum/60">You can cancel anytime from Order History before shipping.</p>
+      </div>
+    </aside>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

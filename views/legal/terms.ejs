@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+  <div>
+    <span class="chip bg-plum-soft text-plum uppercase text-[11px] mb-2">Legal</span>
+    <h1 class="font-heading text-4xl font-bold text-plum">Terms &amp; Conditions</h1>
+    <p class="text-xs text-plum/60 mt-1">Last updated: December 2026 · Shravora India (Demo Store)</p>
+  </div>
+  <div class="card-surface p-6 sm:p-10 space-y-5 text-sm leading-relaxed text-plum-dark">
+    <p>Welcome to <strong>Shravora</strong>. By browsing or placing a demo order on this website, you agree to these Terms &amp; Conditions.</p>
+    <h2 class="font-heading text-xl font-bold text-plum">1. Demo Store Notice</h2>
+    <p>This storefront showcases original demo products, pricing in Indian Rupees (INR), and Cash on Delivery (COD) checkout flows for demonstration purposes. No real payment is charged or parcel dispatched.</p>
+    <h2 class="font-heading text-xl font-bold text-plum">2. Representative Product Images</h2>
+    <p>Product previews are labelled as <strong>Representative Image</strong>. While a single studio photograph illustrates a design finish or pattern, camera cutouts vary by phone model. Selecting your exact brand and model determines the cutout specification recorded on your order.</p>
+    <h2 class="font-heading text-xl font-bold text-plum">3. Pricing, Offers &amp; Shipping</h2>
+    <p>Orders with a subtotal of <strong>₹<%= freeShippingThreshold %> or above</strong> automatically receive free shipping (₹0) at checkout. Orders below ₹<%= freeShippingThreshold %> carry a standard ₹49 delivery fee.</p>
+    <h2 class="font-heading text-xl font-bold text-plum">4. Order Cancellation</h2>
+    <p>You may cancel any order from your <a href="/account" class="text-coral font-bold underline">Order History</a> page while its status is <em>placed</em>, <em>confirmed</em>, or <em>packed</em>. Once marked <em>shipped</em> or <em>delivered</em>, self-service cancellation is closed.</p>
+    <h2 class="font-heading text-xl font-bold text-plum">5. User Accounts &amp; Acceptable Use</h2>
+    <p>Please keep your login details private and provide accurate delivery details during checkout. Automated abuse, scraping, or CSRF bypass attempts are prohibited.</p>
+  </div>
+</section>
+<%- include('../partials/footer') %>

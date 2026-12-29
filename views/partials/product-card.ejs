@@ -1,0 +1,111 @@
+<%
+  const hasPrimary = imageExists(product.image_url);
+  const hasHover = product.hover_image_url && imageExists(product.hover_image_url);
+  const isSaved = typeof wishlistIds !== 'undefined' && wishlistIds && wishlistIds.has && wishlistIds.has(product.id);
+  const discountPct = (product.compare_at_price && product.compare_at_price > product.price)
+    ? Math.round(((product.compare_at_price - product.price) / product.compare_at_price) * 100)
+    : 0;
+  const prodUrl = `/product/${product.slug}${typeof extraQuery !== 'undefined' && extraQuery ? extraQuery : ''}`;
+%>
+<article class="product-card group card-surface p-3 flex flex-col hover:-translate-y-1 hover:shadow-soft hover:border-plum/30">
+  <!-- Studio Image Stage (hover second view only shown when hover image file exists) -->
+  <div class="product-stage mb-3">
+    <a href="<%= prodUrl %>" class="block w-full h-full relative" aria-label="View <%= product.title %>">
+      <% if (hasPrimary) { %>
+        <img
+          src="<%= product.image_url %>"
+          alt="<%= product.title %> — representative studio photo"
+          loading="lazy"
+          class="primary-img <%= hasHover ? 'has-secondary' : '' %>"
+        />
+      <% } else { %>
+        <!-- Clean neutral surface when product photo is not present yet (no cartoons, no SVG drawings, no slot paths) -->
+        <div
+          class="w-full h-full flex flex-col items-center justify-center p-5 text-center"
+          style="background: linear-gradient(145deg, <%= product.swatch_a || '#EFE8F6' %>, <%= product.swatch_b || '#FFF8F0' %>);"
+        >
+          <span class="font-heading font-bold text-plum text-base leading-tight bg-cream/85 rounded-xl px-3.5 py-2 backdrop-blur-sm shadow-sm">
+            <%= product.color_name %>
+          </span>
+          <span class="mt-2 text-[11px] font-semibold text-plum/80 bg-cream/75 rounded-full px-3 py-0.5 capitalize">
+            <%= product.case_type %> · Image coming soon
+          </span>
+        </div>
+      <% } %>
+
+      <% if (hasHover) { %>
+        <img
+          src="<%= product.hover_image_url %>"
+          alt="<%= product.title %> — alternate detail view"
+          loading="lazy"
+          class="secondary-img"
+        />
+      <% } %>
+    </a>
+
+    <!-- Top Badges: Demo + Discount -->
+    <div class="absolute top-2.5 left-2.5 flex flex-col gap-1.5 pointer-events-none">
+      <span class="chip bg-cream/95 text-plum border border-plum/15 text-[10px] py-0.5 px-2.5 shadow-sm">Demo</span>
+      <% if (discountPct > 0) { %>
+        <span class="chip bg-coral text-white text-[10px] py-0.5 px-2.5 shadow-sm">-<%= discountPct %>%</span>
+      <% } %>
+    </div>
+
+    <!-- Wishlist Heart Button -->
+    <form action="/wishlist/toggle" method="POST" data-wishlist-form class="absolute top-2.5 right-2.5">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <input type="hidden" name="product_id" value="<%= product.id %>" />
+      <button
+        type="submit"
+        class="w-8 h-8 rounded-full bg-cream/95 border border-plum/15 flex items-center justify-center text-plum hover:scale-110 transition shadow-sm"
+        aria-label="<%= isSaved ? 'Remove from wishlist' : 'Save to wishlist' %>"
+        aria-pressed="<%= isSaved ? 'true' : 'false' %>"
+        title="<%= isSaved ? 'Remove from wishlist' : 'Save to wishlist' %>"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="<%= isSaved ? '#FF6B5E' : 'none' %>" stroke="<%= isSaved ? '#FF6B5E' : 'currentColor' %>" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </button>
+    </form>
+
+    <!-- Bottom Representative Image Note -->
+    <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 pointer-events-none">
+      <span class="rounded-full bg-plum/80 backdrop-blur-sm text-cream text-[9px] font-semibold px-2 py-0.5">Representative image</span>
+      <% if (product.stock <= 0) { %>
+        <span class="rounded-full bg-coral text-white text-[9px] font-bold px-2 py-0.5">Sold out</span>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- Card Meta -->
+  <div class="flex flex-col flex-1 px-1">
+    <div class="flex items-center justify-between gap-2 mb-1.5">
+      <span class="chip text-[10px] py-0.5 px-2.5" style="background:<%= product.mood_bg || '#EFE8F6' %>; color:<%= product.mood_text || '#3B1C5A' %>;">
+        <%= product.mood_name %>
+      </span>
+      <span class="text-[11px] font-semibold text-plum/60 capitalize"><%= product.case_type %></span>
+    </div>
+
+    <a href="<%= prodUrl %>" class="font-heading font-bold text-plum text-[15px] leading-snug hover:text-coral transition line-clamp-2 mb-1">
+      <%= product.title %>
+    </a>
+
+    <% if (product.model_name) { %>
+      <p class="text-[11px] text-plum/60 mb-2 truncate">Previewed cutout: <%= product.model_name %> · All models available</p>
+    <% } %>
+
+    <div class="mt-auto pt-2 flex items-end justify-between gap-2">
+      <div>
+        <div class="flex items-baseline gap-1.5">
+          <span class="font-heading font-bold text-plum text-lg"><%= formatINR(product.price) %></span>
+          <% if (product.compare_at_price && product.compare_at_price > product.price) { %>
+            <span class="text-xs text-plum/40 line-through"><%= formatINR(product.compare_at_price) %></span>
+          <% } %>
+        </div>
+        <p class="text-[11px] font-semibold text-plum/60"><%= product.finish || product.color_name %></p>
+      </div>
+
+      <a href="<%= prodUrl %>" class="rounded-full bg-plum text-cream text-xs font-bold px-3.5 py-2 hover:bg-coral transition shrink-0">
+        Select Model
+      </a>
+    </div>
+  </div>
+</article>

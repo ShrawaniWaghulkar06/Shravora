@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<section class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+  <div class="card-surface p-8 sm:p-12 border-2 border-plum shadow-pop text-center space-y-6">
+    <div class="w-16 h-16 rounded-full bg-lime border-2 border-plum mx-auto flex items-center justify-center">
+      <svg class="w-8 h-8 text-plum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+
+    <div class="space-y-2">
+      <span class="chip bg-plum-soft text-plum uppercase text-[11px]">Demo Order Confirmed</span>
+      <h1 class="font-heading text-4xl font-bold text-plum">Woohoo! Order Placed.</h1>
+      <p class="text-sm text-plum/75">Order Number: <strong class="text-plum font-mono text-base"><%= order.order_number %></strong></p>
+    </div>
+
+    <div class="rounded-2xl bg-plum-mist border border-plum/10 p-5 text-left space-y-3 text-sm">
+      <% items.forEach((item) => { %>
+        <div class="flex justify-between gap-3">
+          <span><strong><%= item.product_title %></strong> <span class="text-plum/65">· <%= item.selected_brand %> <%= item.selected_model %> × <%= item.quantity %></span></span>
+          <span class="font-bold text-plum"><%= formatINR(item.line_total) %></span>
+        </div>
+      <% }) %>
+      <div class="border-t border-plum/10 pt-3 flex justify-between font-bold text-plum">
+        <span>Total (Cash on Delivery)</span>
+        <span><%= formatINR(order.total_amount) %></span>
+      </div>
+      <% if (order.offer_applied) { %>
+        <p class="text-xs font-bold text-emerald-700">✓ Offer applied: <%= order.offer_applied %></p>
+      <% } %>
+      <p class="text-xs text-plum/70">Delivering to: <%= order.shipping_name %>, <%= order.shipping_address %> (<%= order.shipping_contact %>)</p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="/account" class="btn-primary">View Order History</a>
+      <a href="/shop" class="btn-outline">Continue Shopping</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+  <div class="text-center max-w-2xl mx-auto space-y-2">
+    <span class="chip bg-lime text-plum border border-plum/20 uppercase text-[11px]">Shravora Journal</span>
+    <h1 class="font-heading text-4xl sm:text-5xl font-bold text-plum">Case Talk &amp; Style Guides</h1>
+    <p class="text-plum/75 text-sm sm:text-base">Practical tips for choosing moods, protecting camera islands, and keeping silicone &amp; clear cases fresh in India.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% blogs.forEach((b) => { const hasImg = imageExists(b.cover_image); %>
+      <article class="card-surface overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-soft">
+        <a href="/blogs/<%= b.slug %>" class="block aspect-[16/10] overflow-hidden">
+          <% if (hasImg) { %>
+            <img src="<%= b.cover_image %>" alt="<%= b.title %>" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" />
+          <% } else { %>
+            <div class="w-full h-full p-6 flex flex-col justify-between" style="background:linear-gradient(135deg, <%= b.swatch_a %>, <%= b.swatch_b %>);">
+              <span class="chip bg-cream/90 text-plum self-start text-[10px] uppercase"><%= b.category %></span>
+              <p class="font-heading text-2xl font-bold text-cream leading-snug drop-shadow-sm"><%= b.title %></p>
+            </div>
+          <% } %>
+        </a>
+        <div class="p-6 flex flex-col flex-1">
+          <p class="text-xs font-bold text-plum/60 mb-2"><span class="text-coral"><%= b.category %></span> · <%= b.read_time_minutes %> min read</p>
+          <h2 class="font-heading text-xl font-bold text-plum leading-snug mb-2 hover:text-coral transition">
+            <a href="/blogs/<%= b.slug %>"><%= b.title %></a>
+          </h2>
+          <p class="text-sm text-plum/75 leading-relaxed mb-4"><%= b.excerpt %></p>
+          <a href="/blogs/<%= b.slug %>" class="mt-auto text-sm font-bold text-plum hover:text-coral">Read full article →</a>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

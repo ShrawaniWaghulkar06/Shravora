@@ -1,0 +1,20 @@
+<div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div>
+    <span class="chip bg-plum text-lime uppercase text-[10px] mb-1.5">Shravora Admin Console</span>
+    <h1 class="font-heading text-3xl sm:text-4xl font-bold text-plum">Store Manager</h1>
+  </div>
+  <nav class="flex flex-wrap gap-2" aria-label="Admin sections">
+    <% const tabs = [
+      { id: 'dashboard', label: 'Overview', href: '/admin' },
+      { id: 'products', label: 'Products', href: '/admin/products' },
+      { id: 'stock', label: 'Stock', href: '/admin/stock' },
+      { id: 'moods', label: 'Moods', href: '/admin/moods' },
+      { id: 'models', label: 'Models', href: '/admin/models' },
+      { id: 'orders', label: 'Orders', href: '/admin/orders' }
+    ]; tabs.forEach((t) => { %>
+      <a href="<%= t.href %>" class="rounded-full px-4 py-2 text-xs font-bold border-2 transition <%= activeTab === t.id ? 'bg-plum text-lime border-plum shadow-sm' : 'bg-white text-plum border-plum/15 hover:border-plum' %>">
+        <%= t.label %>
+      </a>
+    <% }) %>
+  </nav>
+</div>

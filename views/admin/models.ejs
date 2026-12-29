@@ -1,0 +1,81 @@
+<%- include('../partials/header') %>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+  <%- include('_nav', { activeTab }) %>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Add Brand -->
+    <div class="card-surface p-6">
+      <h2 class="font-heading text-xl font-bold text-plum mb-3">Add Brand</h2>
+      <form action="/admin/brands/save" method="POST" class="flex gap-2">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <input type="text" name="name" required placeholder="e.g., iQOO" class="input-field" />
+        <button type="submit" class="btn-lime py-2 px-5 text-sm shrink-0">Add</button>
+      </form>
+      <p class="text-xs text-plum/60 mt-3"><%= brands.length %> brands active: <%= brands.map(b => b.name).join(', ') %></p>
+    </div>
+
+    <!-- Add Phone Model -->
+    <div class="card-surface p-6 lg:col-span-2">
+      <h2 class="font-heading text-xl font-bold text-plum mb-3">Add Phone Model</h2>
+      <form action="/admin/models/save" method="POST" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <div>
+          <label class="label-text">Brand</label>
+          <select name="brand_id" required class="input-field">
+            <% brands.forEach((b) => { %>
+              <option value="<%= b.id %>"><%= b.name %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div>
+          <label class="label-text">Model Name</label>
+          <input type="text" name="name" required placeholder="e.g., iPhone 17 Air" class="input-field" />
+        </div>
+        <div>
+          <label class="label-text">Camera Cutout</label>
+          <select name="camera_cutout_group" class="input-field">
+            <% cutoutGroups.forEach((c) => { %>
+              <option value="<%= c.code %>"><%= c.label %></option>
+            <% }) %>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary py-2.5 text-sm">Add Model</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Models List -->
+  <div class="card-surface p-6 overflow-x-auto">
+    <h2 class="font-heading text-xl font-bold text-plum mb-4">All Phone Models (<%= models.length %>)</h2>
+    <table class="w-full text-left text-sm min-w-[650px]">
+      <thead>
+        <tr class="border-b-2 border-plum/15 text-xs uppercase text-plum/60">
+          <th class="py-2.5 pr-3">Brand</th>
+          <th class="py-2.5 pr-3">Model</th>
+          <th class="py-2.5 pr-3">Year</th>
+          <th class="py-2.5 pr-3">Camera Cutout Group</th>
+          <th class="py-2.5 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-plum/10">
+        <% models.forEach((m) => { %>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-plum"><%= m.brand_name %></td>
+            <td class="py-2.5 pr-3"><%= m.name %></td>
+            <td class="py-2.5 pr-3 text-xs text-plum/65"><%= m.release_year %></td>
+            <td class="py-2.5 pr-3"><span class="chip bg-plum-mist text-plum text-[10px] py-0.5"><%= m.camera_cutout_group %></span></td>
+            <td class="py-2.5 text-right">
+              <form action="/admin/models/<%= m.id %>/delete" method="POST" data-confirm="Delete model <%= m.name %>?" class="inline">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                <button type="submit" class="text-xs font-bold text-coral hover:underline">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

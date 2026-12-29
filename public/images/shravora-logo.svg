@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none" role="img" aria-label="Shravora logo">
+  <title>Shravora</title>
+  <!-- Emblem: sculpted rounded phone silhouette with diagonal mood wave + lime sparkle -->
+  <g transform="translate(6, 6)">
+    <rect x="0" y="0" width="52" height="52" rx="16" fill="#3B1C5A"/>
+    <!-- Inner lime case frame accent -->
+    <rect x="11" y="7" width="30" height="38" rx="8" fill="#FFF8F0"/>
+    <!-- Coral mood sash ribbon inside frame -->
+    <path d="M11 27C19 20 33 34 41 26V37C41 41.4183 37.4183 45 33 45H19C14.5817 45 11 41.4183 11 37V27Z" fill="#FF6B5E"/>
+    <!-- Plum diagonal accent curve -->
+    <path d="M11 34C20 29 31 40 41 33V37C41 41.4183 37.4183 45 33 45H19C14.5817 45 11 41.4183 11 37V34Z" fill="#3B1C5A" fill-opacity="0.92"/>
+    <!-- Camera bezel cutout dots (abstract emblem) -->
+    <rect x="15.5" y="11.5" width="12" height="12" rx="4" fill="#3B1C5A"/>
+    <circle cx="19" cy="15" r="1.9" fill="#C8F560"/>
+    <circle cx="24" cy="20" r="1.9" fill="#FF6B5E"/>
+    <!-- Sparkle pop -->
+    <path d="M44 5L45.4 9.6L50 11L45.4 12.4L44 17L42.6 12.4L38 11L42.6 9.6L44 5Z" fill="#C8F560" stroke="#3B1C5A" stroke-width="1.2" stroke-linejoin="round"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="68" y="42" font-family="'Fredoka', 'Outfit', 'Segoe UI', system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.8" fill="#3B1C5A">Shravora</text>
+  <!-- Coral dot accent -->
+  <circle cx="222" cy="39" r="5" fill="#FF6B5E"/>
+  <circle cx="234" cy="39" r="3" fill="#C8F560" stroke="#3B1C5A" stroke-width="1.2"/>
+</svg>

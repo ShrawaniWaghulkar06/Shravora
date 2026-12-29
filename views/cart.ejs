@@ -1,0 +1,107 @@
+<%- include('partials/header') %>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+  <h1 class="font-heading text-4xl font-bold text-plum mb-6">Your Cart</h1>
+
+  <% if (!items.length) { %>
+    <div class="card-surface p-12 text-center space-y-4">
+      <h2 class="font-heading text-2xl font-bold text-plum">Your cart is feeling light</h2>
+      <p class="text-sm text-plum/70 max-w-md mx-auto">Add your favourite Shravora mood cases — orders above ₹<%= summary.threshold %> ship free!</p>
+      <a href="/shop" class="btn-primary">Browse All Cases</a>
+    </div>
+  <% } else { %>
+    <!-- Live Free Shipping Offer Progress Bar -->
+    <div class="rounded-3xl border-2 border-plum p-4 sm:p-5 mb-8 <%= summary.qualifies ? 'bg-lime text-plum' : 'bg-plum-mist text-plum' %>">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold mb-2">
+        <% if (summary.qualifies) { %>
+          <span>Free shipping unlocked! You saved <%= formatINR(summary.fee) %> on delivery.</span>
+        <% } else { %>
+          <span>Add <strong><%= formatINR(summary.remaining) %></strong> more to unlock <strong>Free Shipping above ₹<%= summary.threshold %></strong></span>
+        <% } %>
+        <span><%= summary.progress %>%</span>
+      </div>
+      <div class="h-3 rounded-full bg-white/80 overflow-hidden border border-plum/20">
+        <div class="h-full rounded-full transition-all duration-500 <%= summary.qualifies ? 'bg-plum' : 'bg-coral' %>" style="width:<%= summary.progress %>%;"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Cart Line Items -->
+      <div class="lg:col-span-8 space-y-4">
+        <% items.forEach((item) => { %>
+          <article class="card-surface p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+            <a href="/product/<%= item.slug %>" class="w-24 h-24 rounded-2xl overflow-hidden shrink-0 border border-plum/10">
+              <% if (imageExists(item.image_url)) { %>
+                <img src="<%= item.image_url %>" alt="<%= item.title %>" class="w-full h-full object-cover" />
+              <% } else { %>
+                <div class="studio-placeholder w-full h-full flex items-center justify-center p-2 text-center" style="--swatch-a:<%= item.swatch_a %>; --swatch-b:<%= item.swatch_b %>;">
+                  <span class="text-[10px] font-bold text-plum bg-cream/85 px-2 py-0.5 rounded-lg"><%= item.color_name %></span>
+                </div>
+              <% } %>
+            </a>
+
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="chip bg-plum-soft text-plum text-[10px] capitalize py-0.5"><%= item.case_type %></span>
+                <span class="chip bg-cream-dark text-plum/70 text-[10px] py-0.5"><%= item.mood_name %></span>
+              </div>
+              <a href="/product/<%= item.slug %>" class="font-heading font-bold text-lg text-plum hover:text-coral block truncate"><%= item.title %></a>
+              <p class="text-xs text-plum/70">Model fit: <strong><%= item.selected_brand ? item.selected_brand + ' ' : '' %><%= item.selected_model %></strong> · <%= formatINR(item.price) %> each</p>
+            </div>
+
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+              <form action="/cart/update" method="POST" class="flex items-center gap-1.5">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                <input type="hidden" name="cart_id" value="<%= item.cart_id %>" />
+                <label for="qty-<%= item.cart_id %>" class="sr-only">Quantity</label>
+                <select id="qty-<%= item.cart_id %>" name="quantity" onchange="this.form.submit()" class="input-field py-1.5 px-3 w-20 font-bold text-center">
+                  <% const cap = Math.max(1, Math.min(10, item.stock)); for (let i = 1; i <= cap; i++) { %>
+                    <option value="<%= i %>" <%= Number(item.quantity) === i ? 'selected' : '' %>><%= i %></option>
+                  <% } %>
+                </select>
+              </form>
+
+              <span class="font-heading font-bold text-plum text-lg w-20 text-right"><%= formatINR(item.price * item.quantity) %></span>
+
+              <form action="/cart/remove" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                <input type="hidden" name="cart_id" value="<%= item.cart_id %>" />
+                <button type="submit" class="p-2 rounded-full text-plum/50 hover:text-coral hover:bg-coral-soft transition" aria-label="Remove item" title="Remove">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </form>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+
+      <!-- Summary Box -->
+      <aside class="lg:col-span-4">
+        <div class="card-surface p-6 border-2 border-plum shadow-pop space-y-4 lg:sticky lg:top-24">
+          <h2 class="font-heading text-2xl font-bold text-plum">Order Summary</h2>
+          <dl class="space-y-2.5 text-sm border-b border-plum/10 pb-4">
+            <div class="flex justify-between"><dt class="text-plum/75">Subtotal</dt><dd class="font-bold text-plum"><%= formatINR(summary.subtotal) %></dd></div>
+            <div class="flex justify-between">
+              <dt class="text-plum/75">Shipping</dt>
+              <dd class="font-bold <%= summary.qualifies ? 'text-emerald-700' : 'text-plum' %>"><%= summary.qualifies ? 'FREE' : formatINR(summary.shipping) %></dd>
+            </div>
+            <% if (summary.qualifies) { %>
+              <div class="flex justify-between text-xs text-emerald-700 font-semibold">
+                <dt>Offer applied</dt>
+                <dd>Free shipping above ₹<%= summary.threshold %></dd>
+              </div>
+            <% } %>
+          </dl>
+          <div class="flex justify-between items-baseline">
+            <span class="font-heading text-xl font-bold text-plum">Total (COD)</span>
+            <span class="font-heading text-2xl font-bold text-plum"><%= formatINR(summary.total) %></span>
+          </div>
+          <a href="/checkout" class="btn-primary w-full py-3.5 text-center">Proceed to Checkout →</a>
+          <p class="text-[11px] text-plum/60 text-center">Cash on Delivery available · Free cancellation before shipping</p>
+        </div>
+      </aside>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

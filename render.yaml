@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: shravora
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SITE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@gmail.com
+      - key: ADMIN_PASSWORD
+        value: admin@123
+      - key: ADMIN_NAME
+        value: Shravora Admin
+      - key: GOOGLE_SITE_VERIFICATION
+        sync: false
+      - key: DB_PATH
+        value: ./data/shravora.sqlite
+      - key: FREE_SHIPPING_THRESHOLD
+        value: "499"
+      - key: STANDARD_SHIPPING_FEE
+        value: "49"

@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <div>
+      <span class="chip bg-coral-soft text-coral uppercase text-[11px] mb-2">Saved For Later</span>
+      <h1 class="font-heading text-4xl font-bold text-plum">My Wishlist (<%= items.length %>)</h1>
+    </div>
+    <a href="/shop" class="btn-outline">Keep Exploring →</a>
+  </div>
+
+  <% if (!items.length) { %>
+    <div class="card-surface p-12 text-center space-y-4">
+      <h2 class="font-heading text-2xl font-bold text-plum">Your wishlist is empty</h2>
+      <p class="text-sm text-plum/70 max-w-md mx-auto">Tap the heart on any case to save your favourite moods and compare finishes before ordering.</p>
+      <a href="/shop" class="btn-primary">Shop Phone Cases</a>
+    </div>
+  <% } else { %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <% items.forEach((p) => { %>
+        <article class="card-surface p-3 flex flex-col">
+          <div class="product-stage mb-3">
+            <a href="/product/<%= p.slug %>" class="block w-full h-full">
+              <% if (imageExists(p.image_url)) { %>
+                <img src="<%= p.image_url %>" alt="<%= p.title %>" class="w-full h-full object-cover" />
+              <% } else { %>
+                <div class="studio-placeholder w-full h-full flex flex-col items-center justify-center p-4 text-center" style="--swatch-a:<%= p.swatch_a %>; --swatch-b:<%= p.swatch_b %>;">
+                  <span class="font-heading font-bold text-plum bg-cream/85 px-3 py-1 rounded-xl"><%= p.color_name %></span>
+                  <span class="text-[10px] font-semibold text-plum/70 mt-1">Representative image</span>
+                </div>
+              <% } %>
+            </a>
+          </div>
+          <span class="chip self-start text-[10px] mb-1.5" style="background:<%= p.mood_bg %>; color:<%= p.mood_text %>;"><%= p.mood_name %></span>
+          <a href="/product/<%= p.slug %>" class="font-heading font-bold text-plum text-base hover:text-coral leading-snug mb-1"><%= p.title %></a>
+          <p class="font-heading font-bold text-plum text-lg mb-3"><%= formatINR(p.price) %></p>
+
+          <div class="mt-auto flex flex-col gap-2">
+            <form action="/cart/add" method="POST">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <input type="hidden" name="product_id" value="<%= p.id %>" />
+              <input type="hidden" name="model_id" value="<%= p.model_id || '' %>" />
+              <button type="submit" <%= p.stock <= 0 ? 'disabled' : '' %> class="btn-primary w-full py-2 text-xs disabled:opacity-50">
+                <%= p.stock > 0 ? 'Move to Cart' : 'Out of Stock' %>
+              </button>
+            </form>
+            <form action="/wishlist/toggle" method="POST">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <input type="hidden" name="product_id" value="<%= p.id %>" />
+              <button type="submit" class="w-full rounded-full border border-plum/20 py-1.5 text-xs font-bold text-plum/70 hover:text-coral hover:border-coral transition">Remove</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,93 @@
+<%- include('../partials/header') %>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <%- include('_nav', { activeTab }) %>
+
+  <!-- KPI Cards -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="rounded-3xl bg-plum text-cream border-2 border-plum p-5 shadow-pop-lime">
+      <p class="text-xs font-bold uppercase text-lime/90">Demo Revenue (Active)</p>
+      <p class="font-heading text-3xl font-bold mt-1"><%= formatINR(stats.revenue) %></p>
+      <p class="text-xs text-cream/70 mt-1"><%= stats.orders %> total orders</p>
+    </div>
+    <div class="card-surface p-5 border-2 border-plum/15">
+      <p class="text-xs font-bold uppercase text-plum/60">Pending Orders</p>
+      <p class="font-heading text-3xl font-bold text-coral mt-1"><%= stats.pendingOrders %></p>
+      <a href="/admin/orders" class="text-xs font-bold text-plum hover:underline mt-1 inline-block">Manage fulfillment →</a>
+    </div>
+    <div class="card-surface p-5 border-2 border-plum/15">
+      <p class="text-xs font-bold uppercase text-plum/60">Catalog Products</p>
+      <p class="font-heading text-3xl font-bold text-plum mt-1"><%= stats.products %></p>
+      <p class="text-xs text-plum/65 mt-1"><%= stats.moods %> moods · <%= stats.models %> models</p>
+    </div>
+    <div class="rounded-3xl bg-lime-soft border-2 border-plum p-5">
+      <p class="text-xs font-bold uppercase text-plum/70">Low Stock Alerts</p>
+      <p class="font-heading text-3xl font-bold text-plum mt-1"><%= stats.lowStock %></p>
+      <a href="/admin/stock?filter=low" class="text-xs font-bold text-coral hover:underline mt-1 inline-block">Restock now →</a>
+    </div>
+  </div>
+
+  <!-- Mood Breakdown -->
+  <div class="card-surface p-6 mb-8">
+    <h2 class="font-heading text-xl font-bold text-plum mb-4">Products by Mood</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <% moodStats.forEach((m) => { %>
+        <div class="rounded-2xl p-4 border border-plum/15" style="background:<%= m.bg_color %>; color:<%= m.text_color %>;">
+          <p class="font-heading font-bold text-lg"><%= m.name %></p>
+          <p class="text-2xl font-bold"><%= m.cnt %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Recent Orders -->
+    <div class="card-surface p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-heading text-xl font-bold text-plum">Recent Orders</h2>
+        <a href="/admin/orders" class="text-xs font-bold text-coral hover:underline">View all →</a>
+      </div>
+      <% if (!recentOrders.length) { %>
+        <p class="text-sm text-plum/65">No orders placed yet.</p>
+      <% } else { %>
+        <div class="divide-y divide-plum/10 text-sm">
+          <% recentOrders.forEach((o) => { %>
+            <div class="py-3 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-plum"><%= o.order_number %></p>
+                <p class="text-xs text-plum/65"><%= o.shipping_name %> · <%= o.payment_method %></p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-plum"><%= formatINR(o.total_amount) %></p>
+                <span class="chip bg-plum-soft text-plum text-[10px] capitalize py-0.5"><%= o.status %></span>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+
+    <!-- Low Stock Watch -->
+    <div class="card-surface p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-heading text-xl font-bold text-plum">Lowest Stock Items</h2>
+        <a href="/admin/stock" class="text-xs font-bold text-coral hover:underline">Edit stock →</a>
+      </div>
+      <div class="divide-y divide-plum/10 text-sm">
+        <% lowStockProducts.forEach((p) => { %>
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-bold text-plum truncate"><%= p.title %></p>
+              <p class="text-xs text-plum/60"><%= p.sku %> · <%= p.mood_name %></p>
+            </div>
+            <span class="chip shrink-0 text-[11px] <%= p.stock === 0 ? 'bg-coral text-white' : p.stock <= 15 ? 'bg-amber-100 text-amber-900' : 'bg-lime-soft text-plum' %>">
+              <%= p.stock %> left
+            </span>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
